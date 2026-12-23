@@ -23,19 +23,67 @@ Constraints:
 1 ≤ arr.size() ≤ 106
 0 ≤ arr[i] ≤ 106
 
+BRUTEFORCE:
+// TC = O(N²)
+// SC = O(N)
 
 class Solution {
     static ArrayList<Integer> leaders(int arr[]) {
-        ArrayList<Integer>list=new ArrayList<>();
-         int max=arr[arr.length-1];
-         list.add(max);
-         for(int i=arr.length-2;i>=0;i--){
-             if(arr[i]>=max){
-                 list.add(arr[i]);
-                 max=arr[i];
-             }
-         }
-         Collections.reverse(list);
-         return list;
+        ArrayList<Integer> list = new ArrayList<>();
+
+        // Traverse each element
+        for (int i = 0; i < arr.length; i++) {
+
+            boolean leader = true; // Assume current element is a leader
+
+            // Check all elements on the right side
+            for (int j = i + 1; j < arr.length; j++) {
+
+                if (arr[i] < arr[j]) {
+                    leader = false; // Not a leader
+                    break;
+                }
+            }
+
+            // If leader is true, add it to the list
+            if (leader) {
+                list.add(arr[i]);
+            }
+        }
+
+        return list; // Return leaders in original order
+    }
+}
+
+
+
+
+    
+OPTIMALCODE:
+// TC = O(N)
+// SC = O(N)
+
+class Solution {
+    static ArrayList<Integer> leaders(int arr[]) {
+        ArrayList<Integer> list = new ArrayList<>();
+
+        int max = arr[arr.length - 1]; // Last element is always a leader
+        list.add(max); // Add last element to the list
+
+        // Traverse the array from right to left
+        for (int i = arr.length - 2; i >= 0; i--) {
+
+            // Check if current element is greater than or equal to max
+            if (arr[i] >= max) {
+
+                list.add(arr[i]); // Add current element to leaders list
+
+                max = arr[i]; // Update maximum element
+            }
+        }
+
+        Collections.reverse(list); // Reverse to get leaders in original order
+
+        return list; // Return the leaders list
     }
 }
